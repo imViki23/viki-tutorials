@@ -23,7 +23,9 @@
 
 ## Ubuntu
 
-- `exec "$SHELL"` - Restart shell
+|Task|Command|
+|----|-------|
+|Restart shell|`exec "$SHELL"`|
 
 ## Powershell
 
@@ -32,28 +34,23 @@
 |Get environment variable|`$env:${ENV_NAME}`|
 |Set environment variable|`$env:${ENV_NAME} = "${ENV_VALUE}"`|
 |Add path to environment variable|`$env:PATH += ";C:\path"`|
-|List files and folders|`ls`|
-|View file content|`cat ${FILE}`|
-|Create new file|`ni ${FILE_NAME}`<br>`New-Item -Path "C:\Path\To\NewFolder\file.txt" -ItemType File`|
-|Create new folder|`mkdir ${FOLDER_NAME}`<br>`New-Item -Path ${FOLDER_NAME} -ItemType Directory`|
-|Rename file or folder|`ren ${OLD_ITEM_NAME} ${NEW_ITEM_NAME}`<br>`Rename-Item -Path "C:\Path\To\OldFolder" -NewName "NewFolder"`|
-|Move file or folder|`mv ${OLD_ITEM} ${NEW_ITEM_PATH}`|
-|Copy file or folder|`cp ${OLD_ITEM} ${NEW_ITEM_PATH}`|
-|Remove file or folder|`rm ${OLD_ITEM} ${NEW_ITEM_PATH}`<br>`-Recurse -Force` remove recursively with force|
 |Get Clipboard|`Get-Clipboard` or `gcb`|
 |Set Clipboard|`Set-Clipboard` or `scb`|
 
 ### Python uv
 
-- `uv python list` - To list all installed python versions using uv
-- `uv python install 3.12` - To install python version 3.12 using uv
-- `uv python uninstall 3.12` - To uninstall python version 3.12
-- `uv python pin 3.12 --global` - To pin python version 3.12 globally
-- `uv run ${script}` - To run a script using uv
-- `uv run python --version` - To check the python version using uv
-- `uv init` - Initializes uv in the current directory
-- `uv venv` - Creates a virtual environment using python version 3.12
-- `uv add ${pkg}` - Installs to .venv and updates pyproject.toml + uv.lock
-- `uv add --dev pytest` - Installs to .venv and updates pyproject.toml + uv.lock as dev dependency
-- `uv remove ${pkg}` - Removes from .venv and updates pyproject.toml
-- `uv sync` - Recreates .venv from .python-version and uv.lock
+| Task | Command | Notes |
+| :--- | :--- | :--- |
+| List Python versions | `uv python list` | Shows installed and available Python versions |
+| Install Python version | `uv python install 3.12` | Downloads and installs Python 3.12 |
+| Uninstall Python version | `uv python uninstall 3.12` | Removes Python 3.12 managed by `uv` |
+| Pin Python globally | `uv python pin 3.12 --global` | Sets default Python version globally |
+| Run script | `uv run <script>` | Runs inside the project environment |
+| Open python CLI | `uv run python`<br>`uv run --python 3.13 python` | Open python shell |
+| Check Python version | `uv run python --version` | Checks version in the `uv`-managed environment |
+| Initialize project | `uv init` | Creates `pyproject.toml` and starter files in current directory |
+| Create virtual environment | `uv venv --python 3.12` | Creates `.venv` (specify `--python 3.12` for a specific version) |
+| Add dependency | `uv add <pkg>` | Installs to `.venv` and updates `pyproject.toml` and `uv.lock` |
+| Add dev dependency | `uv add --dev pytest` | Adds `pytest` to dev dependencies and updates lockfile |
+| Remove dependency | `uv remove <pkg>` | Removes package from `.venv` and updates `pyproject.toml` |
+| Sync environment | `uv sync` | Installs/syncs `.venv` from `pyproject.toml` and `uv.lock` |
