@@ -8,6 +8,7 @@
   - [Software Principles](./docs/programming/SOFTWARE.md)
   - [Cheatsheet](./docs/programming/CHEATSHEET.md)
   - [C](./docs/programming/C.md)
+  - [CPP](./docs/programming/cpp/README.md)
   - [Java](./docs/programming/JAVA.md)
     - [Spring](./docs/programming/SPRING.md)
   - [SQL](./docs/programming/SQL.md)

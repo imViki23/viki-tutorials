@@ -1,6 +1,6 @@
 ## C
 
-- `gcc -o output_file_path input_file.c` - Compile C code e.g. `gcc -o ./bin/main ./src/main.c`
+- Compile C code - `gcc -o output_file_path input_file.c`
 
 ## Java
 
@@ -27,48 +27,21 @@
 
 ## Powershell
 
-- `$env:${ENV_NAME}` - Get environment variable
-- `$env:${ENV_NAME} = "${ENV_VALUE}"` - Set environment variable
-- `$env:PATH += ";C:\path"` - Add path to environment variable
-- `Remove-Item $env:${ENV_NAME}` - Remove environment variable
-- `New-Item -Path "C:\Path\To\NewFolder" -ItemType Directory` - Create new folder
-- `New-Item -Path "C:\Path\To\NewFolder\file.txt" -ItemType File` - Create new file
-- `ni -Path "C:\Path\To\NewFolder" -ItemType Directory` - Shorthand for creating new item
-- `Rename-Item -Path "C:\Path\To\OldFolder" -NewName "NewFolder"` - Rename folder
-- `ren -Path "C:\Path\To\OldFolder" -NewName "NewFolder"` - Rename folder shorthand
-- `Move-Item -Path "C:\Path\To\file.txt" -Destination "C:\NewLocation\"` - Move file to new location
-- `move -Path "C:\Path\To\file.txt" -Destination "C:\NewLocation\"` - Move file to new location shorthand
-- `Copy-Item -Path "C:\Path\To\file.txt" -Destination "C:\NewLocation\"` - Copy file to new location
-- `cp -Path "C:\Path\To\file.txt" -Destination "C:\NewLocation\"` - Copy file to new location shorthand
-- `Remove-Item -Path "C:\Path\To\Folder" -Recurse -Force` - Remove folder and its contents
-- `rm -Path "C:\Path\To\Folder" -Recurse -Force` - Remove folder and its contents shorthand
-
-### Powershell Aliases
-
-- `ls` - Alias for `Get-ChildItem`
-- `cd` - Alias for `Set-Location`
-- `pwd` - Alias for `Get-Location`
-- `cat` - Alias for `Get-Content`
-- `rm` - Alias for `Remove-Item`
-- `cp` - Alias for `Copy-Item`
-- `mv` - Alias for `Move-Item`
-- `ni` - Alias for `New-Item`
-- `ri` - Alias for `Remove-Item`
-- `ren` - Alias for `Rename-Item`
-- `echo` - Alias for `Write-Output`
-- `clear` - Alias for `Clear-Host`
-- `gcb` - Alias for `Get-Clipboard`
-- `scb` - Alias for `Set-Clipboard`
-- `-r` - Alias for `-Recurse`
-- `-f` - Alias for `-Force`
-- `-t` - Alias for `-Type` or `-ItemType`
-- `-ea` - Alias for `-ErrorAction`
-- `-eq` - Alias for `-eq`
-- `-ne` - Alias for `-ne`
-- `-lt` - Alias for `-lt`
-- `-le` - Alias for `-le`
-- `-gt` - Alias for `-gt`
-- `-ge` - Alias for `-ge`
+|Task|Command|
+|----|-------|
+|Get environment variable|`$env:${ENV_NAME}`|
+|Set environment variable|`$env:${ENV_NAME} = "${ENV_VALUE}"`|
+|Add path to environment variable|`$env:PATH += ";C:\path"`|
+|List files and folders|`ls`|
+|View file content|`cat ${FILE}`|
+|Create new file|`ni ${FILE_NAME}`<br>`New-Item -Path "C:\Path\To\NewFolder\file.txt" -ItemType File`|
+|Create new folder|`mkdir ${FOLDER_NAME}`<br>`New-Item -Path ${FOLDER_NAME} -ItemType Directory`|
+|Rename file or folder|`ren ${OLD_ITEM_NAME} ${NEW_ITEM_NAME}`<br>`Rename-Item -Path "C:\Path\To\OldFolder" -NewName "NewFolder"`|
+|Move file or folder|`mv ${OLD_ITEM} ${NEW_ITEM_PATH}`|
+|Copy file or folder|`cp ${OLD_ITEM} ${NEW_ITEM_PATH}`|
+|Remove file or folder|`rm ${OLD_ITEM} ${NEW_ITEM_PATH}`<br>`-Recurse -Force` remove recursively with force|
+|Get Clipboard|`Get-Clipboard` or `gcb`|
+|Set Clipboard|`Set-Clipboard` or `scb`|
 
 ### Python uv
 
