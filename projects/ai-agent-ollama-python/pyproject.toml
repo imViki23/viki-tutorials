@@ -8,7 +8,9 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "bs4>=0.0.2",
     "fastapi>=0.168.3",
+    "markdownify>=1.2.4",
     "ollama>=0.6.5",
     "uvicorn[standard]>=0.58.0",
 ]
