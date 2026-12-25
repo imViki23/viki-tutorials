@@ -3,6 +3,23 @@ const form = document.getElementById("form");
 const promptEl = document.getElementById("prompt");
 const sendBtn = document.getElementById("send");
 const clearBtn = document.getElementById("clear");
+const diagramBtn = document.getElementById("diagram");
+
+const diagramModal = document.getElementById("diagram-modal");
+const diagramContent = document.getElementById("diagram-content");
+const closeDiagramBtn = document.getElementById("close-diagram");
+const copyMermaidBtn = document.getElementById("copy-mermaid");
+
+let lastMermaidSource = "";
+let diagramRenderCounter = 0;
+
+if (window.mermaid) {
+    window.mermaid.initialize({
+        startOnLoad: false,
+        theme: "dark",
+        securityLevel: "loose",
+    });
+}
 
 function formatTime(date = new Date()) {
     return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -77,6 +94,139 @@ function appendMessage(
     chat.scrollTop = chat.scrollHeight;
     return { row, div, body, footer };
 }
+
+function extractMermaid(data) {
+    const raw =
+        data?.diagram ??
+        data?.mermaid ??
+        data?.sequence ??
+        data?.code ??
+        data?.reply ??
+        "";
+    if (typeof raw !== "string") return "";
+    // Strip markdown code fences if the backend returns ```mermaid ... ```
+    return raw
+        .trim()
+        .replace(/^```(?:mermaid)?\s*\n?/i, "")
+        .replace(/\n?```\s*$/i, "")
+        .trim();
+}
+
+function openDiagramModal() {
+    diagramModal.hidden = false;
+    closeDiagramBtn.focus();
+}
+
+function closeDiagramModal() {
+    diagramModal.hidden = true;
+    promptEl.focus();
+}
+
+async function renderDiagramInModal(mermaidSource) {
+    lastMermaidSource = mermaidSource;
+    copyMermaidBtn.disabled = !mermaidSource;
+    diagramContent.innerHTML = "";
+
+    if (!mermaidSource) {
+        const err = document.createElement("div");
+        err.className = "diagram-error";
+        err.textContent = "No Mermaid diagram was returned by /v1/diagram.";
+        diagramContent.appendChild(err);
+        return;
+    }
+
+    if (window.mermaid) {
+        try {
+            const id = `mermaid-seq-${++diagramRenderCounter}`;
+            const { svg } = await window.mermaid.render(id, mermaidSource);
+            const container = document.createElement("div");
+            container.className = "mermaid-svg";
+            container.innerHTML = svg;
+            diagramContent.appendChild(container);
+            return;
+        } catch (err) {
+            const notice = document.createElement("div");
+            notice.className = "diagram-error";
+            notice.textContent = `Mermaid render failed (${err.message}). Showing raw source:`;
+            diagramContent.appendChild(notice);
+        }
+    }
+
+    const pre = document.createElement("pre");
+    pre.className = "mermaid-raw";
+    pre.textContent = mermaidSource;
+    diagramContent.appendChild(pre);
+}
+
+diagramBtn.addEventListener("click", async () => {
+    diagramBtn.disabled = true;
+    lastMermaidSource = "";
+    copyMermaidBtn.disabled = true;
+    diagramContent.innerHTML =
+        '<div class="loader" aria-label="Generating diagram"><span></span><span></span><span></span></div>';
+    openDiagramModal();
+
+    try {
+        const res = await fetch("/v1/diagram", {
+            method: "GET",
+            headers: { Accept: "text/plain, application/json" },
+        });
+
+        const rawText = await res.text();
+        let parsed = null;
+        try {
+            parsed = JSON.parse(rawText);
+        } catch (_) {}
+
+        if (!res.ok) {
+            const detail =
+                (parsed && typeof parsed === "object" && parsed.detail) ||
+                rawText.trim() ||
+                `HTTP ${res.status}`;
+            throw new Error(detail);
+        }
+
+        const source = parsed
+            ? extractMermaid(parsed)
+            : extractMermaid({ diagram: rawText });
+
+        await renderDiagramInModal(source);
+    } catch (err) {
+        diagramContent.innerHTML = "";
+        const errEl = document.createElement("div");
+        errEl.className = "diagram-error";
+        errEl.textContent = `Failed to load diagram: ${err.message}`;
+        diagramContent.appendChild(errEl);
+    } finally {
+        diagramBtn.disabled = false;
+    }
+});
+
+copyMermaidBtn.addEventListener("click", async () => {
+    if (!lastMermaidSource) return;
+    try {
+        await navigator.clipboard.writeText(lastMermaidSource);
+        const prev = copyMermaidBtn.textContent;
+        copyMermaidBtn.textContent = "Copied";
+        setTimeout(() => {
+            copyMermaidBtn.textContent = prev;
+        }, 1200);
+    } catch (_) {}
+});
+
+closeDiagramBtn.addEventListener("click", closeDiagramModal);
+
+diagramModal.addEventListener("click", (e) => {
+    if (e.target.hasAttribute("data-close-modal")) {
+        closeDiagramModal();
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !diagramModal.hidden) {
+        closeDiagramModal();
+    }
+});
 
 clearBtn.addEventListener("click", async () => {
     clearBtn.disabled = true;

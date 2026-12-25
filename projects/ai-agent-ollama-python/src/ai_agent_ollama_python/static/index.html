@@ -1,34 +1,82 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI Agent Ollama Chat</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/style.css" />
-</head>
-<body>
-  <header>
-    <div class="avatar" aria-hidden="true">AI</div>
-    <div class="meta">
-      <h1>AI Agent Ollama Chat</h1>
-    </div>
-    <button id="clear" type="button">Clear Conversation</button>
-  </header>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>AI Agent Ollama Chat</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/static/style.css" />
+    </head>
+    <body>
+        <header>
+            <div class="avatar" aria-hidden="true">AI</div>
+            <div class="meta">
+                <h1>AI Agent Ollama Chat</h1>
+            </div>
+            <div class="header-actions">
+                <button id="diagram" type="button">Diagram</button>
+                <button id="clear" type="button">Clear Conversation</button>
+            </div>
+        </header>
 
-  <main id="chat"></main>
+        <main id="chat"></main>
 
-  <form id="form">
-    <textarea id="prompt" rows="1" placeholder="Type a message (Enter to send, Shift+Enter for newline)" required></textarea>
-    <button id="send" type="submit" aria-label="Send">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-      </svg>
-    </button>
-  </form>
+        <form id="form">
+            <textarea
+                id="prompt"
+                rows="1"
+                placeholder="Type a message (Enter to send, Shift+Enter for newline)"
+                required
+            ></textarea>
+            <button id="send" type="submit" aria-label="Send">
+                <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                >
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                </svg>
+            </button>
+        </form>
 
-  <script src="/static/index.js"></script>
-</body>
+        <!-- Mermaid Sequence Diagram Modal -->
+        <div
+            id="diagram-modal"
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="diagram-title"
+            hidden
+        >
+            <div class="modal-backdrop" data-close-modal></div>
+            <div class="modal-dialog">
+                <div class="modal-header">
+                    <h2 id="diagram-title">Conversation Sequence Diagram</h2>
+                    <div class="modal-actions">
+                        <button id="copy-mermaid" type="button">
+                            Copy Mermaid
+                        </button>
+                        <button
+                            id="close-diagram"
+                            type="button"
+                            aria-label="Close modal"
+                        >
+                            &times;
+                        </button>
+                    </div>
+                </div>
+                <div id="diagram-content" class="modal-body"></div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+        <script src="/static/index.js"></script>
+    </body>
 </html>
