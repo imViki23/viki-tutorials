@@ -12,6 +12,7 @@ dependencies = [
     "fastapi>=0.168.3",
     "markdownify>=1.2.4",
     "ollama>=0.6.5",
+    "playwright>=1.66.1",
     "uvicorn[standard]>=0.58.0",
 ]
 

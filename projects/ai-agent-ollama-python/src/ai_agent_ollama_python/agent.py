@@ -1,6 +1,6 @@
 import inspect
 from typing import Any, Callable, TypedDict
-
+import json
 import ollama
 from ollama import Message
 
@@ -12,7 +12,6 @@ class RunResult(TypedDict):
     reply: str
     duration: int
     tokens_used: int
-
 
 SYSTEM_MESSAGE = Message(
     role="system",
@@ -52,10 +51,50 @@ def clear_conversation():
     messages.clear()
     messages.append(SYSTEM_MESSAGE)
 
+def escape_mermaid(text: str, max_len: int = 80) -> str:
+  """Sanitize and truncate message text so Mermaid syntax doesn't break."""
+  text = (
+      text.replace("\n", " ")
+      .replace("\r", "")
+      .replace(":", "&#58;")
+      .replace(";", "&#59;")
+  )
+  return (text[:max_len] + "...") if len(text) > max_len else text
 
-def run(
-    prompt: str, model: str = "qwen3.5:0.8b", max_tool_rounds: int = 10
-) -> RunResult:
+def generate_sequence_diagram() -> str:
+  lines = [
+      "sequenceDiagram",
+      "    participant U as User",
+      "    participant A as Assistant",
+      "    participant T as Tool",
+  ]
+
+  for msg in messages:
+    role = msg.get("role", "")
+    content = escape_mermaid(msg.get("content", "") or "")
+    images = msg.get("images")
+    tool_calls = msg.get("tool_calls")
+
+    if role == "user":
+      suffix = f" (+{len(images)} image(s))" if images else ""
+      lines.append(f"    U->>A: {content}{suffix}")
+
+    elif role == "assistant":
+      if tool_calls:
+        for tc in tool_calls:
+          fn = tc.get("function", {})
+          name = fn.get("name", "unknown_tool")
+          args = escape_mermaid(json.dumps(fn.get("arguments", {})), 60)
+          lines.append(f"    A->>T: call {name}({args})")
+      if content:
+        lines.append(f"    A-->>U: {content}")
+
+    elif role == "tool":
+      lines.append(f"    T-->>A: {content}")
+
+  return "\n".join(lines)
+
+def run(prompt: str, model: str = "qwen3.5:2b", max_tool_rounds: int = 10) -> RunResult:
     user_msg = Message(role="user", content=prompt)
     print(user_msg)
     messages.append(user_msg)

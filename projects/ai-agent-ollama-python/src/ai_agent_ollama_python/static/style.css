@@ -1,0 +1,265 @@
+:root {
+    --wa-header: #202c33;
+    --wa-panel: #111b21;
+    --wa-bg: #0b141a;
+    --wa-incoming: #202c33;
+    --wa-outgoing: #005c4b;
+    --wa-accent: #00a884;
+    --wa-text: #e9edef;
+    --wa-muted: #8696a0;
+    --wa-border: #2a3942;
+    --wa-error: #ef4444;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family:
+        "Roboto",
+        system-ui,
+        -apple-system,
+        sans-serif;
+    background: var(--wa-bg);
+    color: var(--wa-text);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Top bar */
+header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--wa-header);
+    border-bottom: 1px solid var(--wa-border);
+    z-index: 2;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--wa-accent);
+    color: #0b141a;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.meta {
+    flex: 1;
+    min-width: 0;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+#clear {
+    border: 1px solid var(--wa-border);
+    background: transparent;
+    color: var(--wa-text);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background 0.15s,
+        border-color 0.15s;
+}
+
+#clear:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--wa-muted);
+}
+
+/* Subtle WhatsApp-style dark wallpaper */
+#chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 6%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background-color: var(--wa-bg);
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 0);
+    background-size: 28px 28px;
+    background-position:
+        0 0,
+        14px 14px;
+}
+
+.msg-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-width: min(74%, 680px);
+}
+
+.msg-row.assistant {
+    align-self: flex-start;
+}
+
+.msg-row.user {
+    align-self: flex-end;
+}
+
+.msg {
+    position: relative;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    line-height: 1.42;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+}
+
+.msg-row.assistant .msg {
+    background: var(--wa-incoming);
+    border-top-left-radius: 2px;
+}
+
+.msg-row.user .msg {
+    background: var(--wa-outgoing);
+    border-top-right-radius: 2px;
+}
+
+.msg-row.error .msg {
+    background: #3b1619;
+    border: 1px solid var(--wa-error);
+    color: #fecaca;
+}
+
+.msg-body {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.msg-footer {
+    font-size: 0.72rem;
+    color: var(--wa-muted);
+    padding: 0 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.msg-row.user .msg-footer {
+    justify-content: flex-end;
+}
+
+/* Loading indicator (replaces "Thinking") */
+.loader {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 2px;
+    height: 22px;
+}
+
+.loader span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--wa-muted);
+    animation: bounce 1.2s infinite ease-in-out;
+}
+
+.loader span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+.loader span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes bounce {
+    0%,
+    80%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.45;
+    }
+    40% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+/* Composer */
+form {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--wa-panel);
+    border-top: 1px solid var(--wa-border);
+}
+
+textarea {
+    flex: 1;
+    resize: none;
+    max-height: 140px;
+    border-radius: 8px;
+    border: none;
+    background: var(--wa-header);
+    color: var(--wa-text);
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    outline: none;
+}
+
+textarea::placeholder {
+    color: var(--wa-muted);
+}
+
+button[type="submit"] {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: var(--wa-accent);
+    color: #0b141a;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: filter 0.15s;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+    #chat {
+        padding: 12px 10px;
+    }
+    .msg-row {
+        max-width: 86%;
+    }
+}
